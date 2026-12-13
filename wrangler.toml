@@ -1,0 +1,27 @@
+# בומרנג: ההגדרות של השרת החינמי (Cloudflare Workers)
+name = "boomerang"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+# כל 5 דקות: שולח הודעות שחיכו בתור ומחדש את החיבור לאינסטגרם
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "boomerang"
+database_id = "PUT-YOUR-D1-DATABASE-ID-HERE"
+
+[vars]
+GRAPH_VERSION = "v27.0"
+MAX_PER_HOUR = "150"
+BRAND_NAME = "השם של העמוד שלך"
+CONTACT_EMAIL = "your-email@example.com"
+# מזהה האפליקציה וה-Configuration של Facebook Login for Business (לא סודות)
+META_APP_ID = "PUT-YOUR-META-APP-ID"
+LOGIN_CONFIG_ID = "PUT-YOUR-LOGIN-CONFIG-ID"
+
+# סודות, מוגדרים עם `npx wrangler secret put <NAME>` ולא כאן:
+#   META_APP_SECRET  - הסוד של האפליקציה במטא
+#   VERIFY_TOKEN     - מחרוזת אקראית שמדביקים גם בהגדרות ה-Webhook במטא
+#   ADMIN_PASSWORD   - הסיסמה לדף הניהול
